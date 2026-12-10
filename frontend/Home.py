@@ -558,7 +558,7 @@ st.markdown(
         <div class="proof-card">
             <div class="proof-label">Interactive Systems</div>
             <div class="proof-value">Try the Models</div>
-            <p class="proof-copy">Forecasting, fraud scoring, and resume matching products you can run in this portfolio.</p>
+            <p class="proof-copy">Forecasting, house price, and resume matching products you can run in this portfolio.</p>
         </div>
     </div>
     """,
@@ -651,11 +651,11 @@ featured_projects = [
     {
         "category": "Data Science | Risk Analytics",
         "title": "Credit Card Fraud Detection",
-        "problem": "Fraud teams need to detect rare risky transactions without overwhelming investigations with false positives.",
-        "solution": "Designed an anomaly detection workflow for imbalanced data using SMOTE, feature preparation, and a deployed scoring interface.",
-        "result": "System designed to support precision-driven risk review.",
-        "skills": ["Scikit-Learn", "SMOTE", "XGBoost", "Risk Analytics"],
-        "link": "pages/2_Credit_Card_Security_Analysis.py",
+        "problem": "Fraud is only 0.39% of transactions and analysts can review only a small share, so accuracy is meaningless and every alert has a cost.",
+        "solution": "Built a time-split gradient boosting model with leakage-safe per-card history features, set the alert cut-off by fraud dollars missed plus review cost, and built a Tableau dashboard that leads with money.",
+        "result": "<strong>Blocked $1.05M of $1.13M in fraud (92.6%)</strong> on six months of unseen data at about 31 alerts a day; PR-AUC 0.75 against a 0.30 baseline.",
+        "skills": ["Python", "Gradient Boosting", "PR-AUC", "Feature Engineering", "Tableau"],
+        "link": "pages/2_Credit_Card_Fraud_Detection.py",
         "button": "Open Fraud Case Study",
     },
     {
