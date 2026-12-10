@@ -1,700 +1,507 @@
+
 import streamlit as st
 from pathlib import Path
 
 st.set_page_config(
-    page_title="Ganesh Todkari | Data, Analytics, and Business Portfolio",
+    page_title="Ganesh Todkari | Strategy & Analytics",
     page_icon="📊",
     layout="wide",
-    initial_sidebar_state="expanded",
+    initial_sidebar_state="expanded"
 )
 
-current_dir = Path(__file__).resolve().parent
-resume_path = current_dir / "assets" / "resume.pdf"
-profile_pic_path = current_dir / "assets" / "profile.png"
-vyberiders_dir = current_dir / "assets" / "vyberiders"
+# ---------------- CONFIGURATION ----------------
 
+BASE_DIR = Path(__file__).parent
+ASSETS_DIR = BASE_DIR / "assets"
 
-def project_card(project: dict, key: str):
-    st.markdown(
-        f"""
-        <div class="project-card">
-            <div class="project-topline">{project['category']}</div>
-            <h3 class="project-title">{project['title']}</h3>
-            <div class="project-row">
-                <span class="project-label">Problem</span>
-                <p>{project['problem']}</p>
-            </div>
-            <div class="project-row">
-                <span class="project-label">Solution</span>
-                <p>{project['solution']}</p>
-            </div>
-            <div class="project-result">
-                <span class="project-label">Result</span>
-                <div>{project['result']}</div>
-            </div>
-            <div class="tag-row">
-                {"".join([f"<span class='tag'>{skill}</span>" for skill in project["skills"]])}
-            </div>
-        </div>
-        """,
-        unsafe_allow_html=True,
-    )
-    if project.get("link"):
-        if st.button(project["button"], key=key):
-            st.switch_page(project["link"])
-    else:
-        st.button("Detailed Case Study Coming Soon", key=key, disabled=True)
+NAME = "Ganesh Todkari"
+EMAIL = "ganesh697todkari@gmail.com"
+LINKEDIN = "https://www.linkedin.com/in/ganeshtodkari/"
+GITHUB = "https://github.com/GaneshTodkari"
+PORTFOLIO = "https://portfolio-gt.streamlit.app/"
 
+# ---------------- STYLING ----------------
 
-st.markdown(
-    """
+st.markdown("""
 <style>
-    @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
 
-    :root {
-        --accent: #0c7b93;
-        --accent-strong: #145da0;
-        --accent-soft: rgba(12, 123, 147, 0.12);
-        --surface-border: rgba(127, 127, 127, 0.16);
-        --surface-shadow: 0 14px 28px rgba(15, 23, 42, 0.08);
-        --surface-shadow-hover: 0 18px 34px rgba(15, 23, 42, 0.12);
-    }
-
-    [data-testid="stAppViewContainer"] {
-        font-family: 'Plus Jakarta Sans', sans-serif;
-        background:
-            radial-gradient(circle at top right, rgba(12, 123, 147, 0.08), transparent 28%),
-            radial-gradient(circle at top left, rgba(20, 93, 160, 0.08), transparent 22%);
-    }
-
-    [data-testid="stMainBlockContainer"] {
-        max-width: 1180px;
-        padding-top: 1rem;
-    }
-
-    [data-testid="stSidebar"] {
-        border-right: 1px solid var(--surface-border);
-    }
-
-    [data-testid="stSidebarNav"] a {
-        font-weight: 500;
-    }
-
-    [data-testid="stSidebarNav"] a[aria-current="page"] {
-        color: var(--accent) !important;
-        font-weight: 700;
-    }
-
-    [data-testid="stSidebar"] img {
-        border-radius: 50%;
-        border: 3px solid rgba(12, 123, 147, 0.45);
-        padding: 3px;
-    }
-
-    .hero-shell,
-    .surface-card,
-    .project-card,
-    .proof-card,
-    .mini-card {
-        background: var(--secondary-background-color);
-        border: 1px solid var(--surface-border);
-        box-shadow: var(--surface-shadow);
-        border-radius: 18px;
-    }
-
-    .hero-shell {
-        padding: 1.7rem;
-        margin-bottom: 1.1rem;
-        position: relative;
-        overflow: hidden;
-    }
-
-    .hero-shell::after {
-        content: "";
-        position: absolute;
-        inset: auto -80px -80px auto;
-        width: 240px;
-        height: 240px;
-        border-radius: 50%;
-        background: radial-gradient(circle, rgba(12, 123, 147, 0.12), transparent 62%);
-        pointer-events: none;
-    }
-
-    .eyebrow {
-        text-transform: uppercase;
-        letter-spacing: 0.12em;
-        font-size: 0.8rem;
-        font-weight: 800;
-        color: var(--accent);
-        margin-bottom: 0.6rem;
-    }
-
-    .hero-title {
-        font-size: 2.35rem;
-        line-height: 1.02;
-        letter-spacing: -0.04em;
-        font-weight: 800;
-        margin-bottom: 0.9rem;
-        max-width: 1000px;
-    }
-
-    .hero-subtitle {
-        font-size: 1.8rem;
-        line-height: 1.7;
-        opacity: 0.86;
-        max-width: 800px;
-        margin-bottom: 0;
-    }
-
-    .proof-grid {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 1.4rem;   
-    margin-top: 0.3rem;
+html, body, [class*="css"] {
+    font-family: 'Poppins', sans-serif;
 }
 
-    .hero-proofline {
-        margin-top: 1rem;
-        font-size: 0.95rem;
-        font-weight: 600;
-        opacity: 0.88;
-    }
+.hero {
+    padding: 28px 0 20px 0;
+}
 
-    .proof-card,
-    .mini-card {
-        padding: 1.2rem 1.2rem;
-        height: 100%;
-    }
+.hero h1 {
+    font-size: 42px;
+    font-weight: 700;
+    margin-bottom: 5px;
+}
 
-    .proof-label,
-    .mini-label,
-    .project-topline {
-        font-size: 0.76rem;
-        text-transform: uppercase;
-        letter-spacing: 0.1em;
-        font-weight: 800;
-        color: var(--accent);
-        margin-bottom: 0.3rem;
-    }
+.hero h3 {
+    font-size: 19px;
+    font-weight: 500;
+    color: #5B9BD5;
+}
 
-    .proof-value {
-        font-size: 1.25rem;
-        font-weight: 800;
-        line-height: 1.15;
-        margin-bottom: 0.25rem;
-    }
+.hero p {
+    font-size: 16px;
+    line-height: 1.8;
+}
 
-    .proof-copy,
-    .mini-copy {
-        font-size: 0.92rem;
-        opacity: 0.8;
-        line-height: 1.55;
-        margin-bottom: 0;
-    }
+.section-title {
+    font-size: 25px;
+    font-weight: 650;
+    margin-top: 30px;
+    margin-bottom: 15px;
+}
 
-    .section-head {
-        margin: 2.4rem 0 1rem 0;
-    }
+.info-card {
+    padding: 18px;
+    border: 1px solid rgba(128,128,128,0.25);
+    border-radius: 12px;
+    margin-bottom: 12px;
+    height: 100%;
+}
 
-    .section-label {
-        text-transform: uppercase;
-        letter-spacing: 0.12em;
-        font-size: 0.78rem;
-        font-weight: 800;
-        color: var(--accent);
-        margin-bottom: 0.35rem;
-    }
+.info-card h4 {
+    margin-top: 0;
+}
 
-    .section-title {
-        font-size: 1.9rem;
-        line-height: 1.1;
-        font-weight: 800;
-        margin-bottom: 0.45rem;
-        letter-spacing: -0.03em;
-    }
+.tag {
+    display: inline-block;
+    background: rgba(91,155,213,0.13);
+    color: #5B9BD5;
+    padding: 5px 10px;
+    border-radius: 6px;
+    margin: 3px;
+    font-size: 12px;
+}
 
-    .section-copy {
-        font-size: 1rem;
-        opacity: 0.82;
-        max-width: 840px;
-        margin-bottom: 0;
-    }
+.subtext {
+    color: gray;
+    font-size: 13px;
+}
 
-    .surface-card {
-        padding: 1.2rem 1.25rem;
-        height: 100%;
-    }
-
-    .project-card {
-        padding: 1.25rem;
-        height: 100%;
-        transition: 0.25s ease;
-        margin-bottom: 0.75rem;
-    }
-
-    .project-card:hover {
-        transform: translateY(-4px);
-        box-shadow: var(--surface-shadow-hover);
-    }
-
-    .project-title {
-        font-size: 1.2rem;
-        font-weight: 800;
-        line-height: 1.2;
-        margin: 0.1rem 0 0.8rem 0;
-    }
-
-    .project-row {
-        margin-bottom: 0.7rem;
-    }
-
-    .project-row p {
-        margin: 0.18rem 0 0 0;
-        line-height: 1.62;
-        opacity: 0.85;
-        font-size: 0.94rem;
-    }
-
-    .project-label {
-        font-size: 0.78rem;
-        text-transform: uppercase;
-        letter-spacing: 0.08em;
-        font-weight: 800;
-        color: var(--accent);
-    }
-
-    .project-result {
-        border: 1px solid var(--surface-border);
-        background: var(--accent-soft);
-        border-radius: 12px;
-        padding: 0.8rem 0.9rem;
-        margin: 0.9rem 0 0.8rem 0;
-        font-size: 0.94rem;
-        line-height: 1.55;
-    }
-
-    .tag-row {
-        margin-top: 0.6rem;
-    }
-
-    .tag {
-        display: inline-block;
-        padding: 0.28rem 0.74rem;
-        margin: 0.18rem 0.2rem 0 0;
-        border-radius: 999px;
-        border: 1px solid rgba(12, 123, 147, 0.24);
-        background: rgba(12, 123, 147, 0.08);
-        color: var(--text-color);
-        font-size: 0.75rem;
-        font-weight: 700;
-    }
-
-    .capability-list {
-        display: grid;
-        gap: 0.8rem;
-    }
-
-    .capability-item {
-        border: 1px solid var(--surface-border);
-        border-radius: 14px;
-        padding: 0.95rem 1rem;
-        background: rgba(127, 127, 127, 0.05);
-    }
-
-    .capability-item h4 {
-        margin: 0 0 0.3rem 0;
-        font-size: 1rem;
-    }
-
-    .capability-item p {
-        margin: 0;
-        font-size: 0.93rem;
-        opacity: 0.82;
-        line-height: 1.55;
-    }
-
-    .stButton button {
-        width: 100%;
-        border-radius: 10px;
-        font-weight: 700;
-        min-height: 2.8rem;
-    }
-
-    .profile-name {
-        text-align: center;
-        margin: 1rem 0 0.2rem 0;
-        font-size: 1.5rem;
-        font-weight: 800;
-    }
-
-    .profile-role {
-        text-align: center;
-        margin-top: 0;
-        opacity: 0.82;
-        font-size: 0.95rem;
-        font-weight: 500;
-    }
-
-    .footer-wrap {
-        text-align: center;
-        padding: 1.8rem 0 0.7rem 0;
-    }
-
-    .footer-links {
-        display: flex;
-        flex-wrap: wrap;
-        justify-content: center;
-        gap: 1rem 1.4rem;
-        margin: 1rem 0 0.8rem 0;
-    }
-
-    .footer-link {
-        color: var(--accent);
-        text-decoration: none;
-        font-weight: 700;
-    }
-
-    .gallery-caption {
-        font-size: 0.9rem;
-        opacity: 0.78;
-        margin-top: 0.6rem;
-    }
-
-    @media (max-width: 900px) {
-        .hero-title { font-size: 2.2rem; }
-        .proof-grid { grid-template-columns: 1fr; }
-        .section-title { font-size: 1.55rem; }
-    }
 </style>
-""",
-    unsafe_allow_html=True,
-)
+""", unsafe_allow_html=True)
+
+
+# ---------------- SIDEBAR ----------------
 
 with st.sidebar:
-    st.write("")
-    if profile_pic_path.exists():
-        _, center_col, _ = st.columns([0.5, 2, 0.5])
-        with center_col:
-            st.image(str(profile_pic_path), width=180)
-    else:
-        st.markdown(
-            """
-            <div style="width:160px;height:160px;border-radius:50%;
-                        background:linear-gradient(135deg,#0c7b93,#145da0);
-                        display:flex;align-items:center;justify-content:center;
-                        color:#fff;font-size:2.3rem;margin:0 auto;">
-                GT
-            </div>
-            """,
-            unsafe_allow_html=True,
-        )
 
-    st.markdown("<h1 class='profile-name'>Ganesh Todkari</h1>", unsafe_allow_html=True)
-    st.markdown(
-        "<p class='profile-role'>MBA-IT Candidate | Data Analytics, Business Analysis, and Applied ML</p>",
-        unsafe_allow_html=True,
-    )
+    profile = ASSETS_DIR / "profile.png"
+
+    if profile.exists():
+        st.image(str(profile), use_container_width=True)
+
+    st.markdown("## Ganesh Todkari")
+    st.caption("Strategy Analyst | Business & Data Analytics")
+
     st.markdown("---")
-    st.markdown("### Contact")
-    st.markdown(
-        """
-        <div style="font-size:0.92rem; line-height:1.75;">
-            <div><a href="mailto:ganesh697todkari@gmail.com" style="color:inherit; text-decoration:none;">Email</a></div>
-            <div><a href="https://linkedin.com/in/GaneshTodkari" style="color:inherit; text-decoration:none;">LinkedIn</a></div>
-            <div><a href="https://github.com/GaneshTodkari" style="color:inherit; text-decoration:none;">GitHub</a></div>
-        </div>
-        """,
-        unsafe_allow_html=True,
-    )
-    if resume_path.exists():
-        with open(resume_path, "rb") as pdf_file:
+
+    st.markdown("### Connect")
+
+    st.markdown(f"[✉️ Email]({ 'mailto:' + EMAIL })")
+    st.markdown(f"[🔗 LinkedIn]({LINKEDIN})")
+    st.markdown(f"[💻 GitHub]({GITHUB})")
+
+    st.markdown("---")
+
+    resume = ASSETS_DIR / "resume.pdf"
+
+    if resume.exists():
+        with open(resume, "rb") as file:
             st.download_button(
-                label="Download Resume",
-                data=pdf_file,
+                "📄 Download Resume",
+                data=file,
                 file_name="Ganesh_Todkari_Resume.pdf",
                 mime="application/pdf",
-                use_container_width=True,
-                type="primary",
+                use_container_width=True
             )
 
-
-st.markdown(
-    """
-    <div class="hero-shell">
-        <div class="eyebrow">Data + Business Portfolio</div>
-        <div class="hero-title">At the intersection of Computer Science and Business Strategy, I design analytics and ML products that turn raw data into actionable outcomes.</div>
-        <p class="hero-subtitle">
-            I am a Computer Science graduate currently pursuing an MBA in IT. I work across Data Analytics,
-            Business Analysis, Data Science, and Machine Learning to solve business problems through dashboards,
-            forecasting systems, fraud analytics, NLP products, and process redesign.
-        </p>
-        <div class="hero-proofline">I build systems, not just models: live APIs, interactive Streamlit products, forecasting, and AI Resume Match system.</div>
-    </div>
-    """,
-    unsafe_allow_html=True,
-)
-
-left_col, right_col = st.columns([1.2, 2.6], gap="medium")
-
-with left_col:
-    st.markdown("<div style='margin-top:10px'></div>", unsafe_allow_html=True)
-
-    if st.button("🚀 View Projects", key="hero_projects", type="primary", use_container_width=True):
-        st.switch_page("pages/1_Retail_Demand_Forecasting.py")
-
-    st.markdown("<div style='height:12px'></div>", unsafe_allow_html=True)
-
-    if resume_path.exists():
-        with open(resume_path, "rb") as pdf_file:
-            st.download_button(
-                label="📄 Download Resume",
-                data=pdf_file,
-                file_name="Ganesh_Todkari_Resume.pdf",
-                mime="application/pdf",
-                use_container_width=True,
-            )
+    st.caption("Pune, Maharashtra, India")
 
 
-with right_col:
-    st.markdown(
-        """
-        <div class="proof-grid">
-            <div class="proof-card">
-                <div class="proof-label">Hybrid Delivery</div>
-                <div class="proof-value">Analytics + Business Context</div>
-                <p class="proof-copy">Projects connect technical execution with stakeholder needs and operational decisions.</p>
-            </div>
-            <div class="proof-card">
-                <div class="proof-label">Interactive Systems</div>
-                <div class="proof-value">Try the Models</div>
-                <p class="proof-copy">I design interactive ML and analytics products with APIs, interfaces, and decision-ready outputs.</p>
-            </div>
-            <div class="proof-card">
-                <div class="proof-label">Execution</div>
-                <div class="proof-value">Insights to Action</div>
-                <p class="proof-copy">I build dashboards, APIs, and decision tools that help teams move from analysis to action.</p>
-            </div>
-        </div>
-        """,
-        unsafe_allow_html=True,
-    )
+# ---------------- HERO ----------------
 
-st.markdown(
-    """
-    <div class="section-head">
-        <div class="section-label">Value Proposition</div>
-        <div class="section-title">A hybrid profile across analytics, business understanding, and technical execution</div>
-        <p class="section-copy">
-            Why this matters: I can analyze the problem, understand the business context, and build the system that supports the decision.
-        </p>
-        <p class="section-copy" style="margin-top:0.55rem;">
-            I position data work in business terms. That means understanding the operating problem, structuring the data,
-            selecting the right level of analysis or modeling, and presenting outputs in a form decision-makers can use.
-            The focus is business outcomes first, with technical depth supporting that outcome.
-        </p>
-    </div>
-    """,
-    unsafe_allow_html=True,
-)
+st.markdown("""
+<div class="hero">
+    <h1>Hi, I'm Ganesh Todkari 👋</h1>
+    <h3>Strategy Analyst | Business Analytics | BI & Data Analytics</h3>
+    <p>
+    I work at the intersection of business strategy, data analytics and
+    process improvement. My work involves transforming business
+    requirements into management reports, KPI frameworks, dashboards
+    and structured reporting processes.
+    </p>
+    <p>
+    Alongside my professional experience, I have developed projects
+    involving Python, SQL, machine learning, data visualization,
+    business intelligence and process digitization.
+    </p>
+</div>
+""", unsafe_allow_html=True)
 
-value_cols = st.columns(3, gap="medium")
-value_cards = [
-    {
-        "label": "Data to Decisions",
-        "copy": "I translate data into business outcomes through analytics, dashboards, predictive systems, and structured recommendations.",
-    },
-    {
-        "label": "Business + Technical Understanding",
-        "copy": "My MBA-IT training helps me bridge stakeholder needs, process thinking, and technical implementation in the same solution.",
-    },
-    {
-        "label": "End-to-End Execution",
-        "copy": "I work across analytics, business analysis, and ML systems, shaping outputs into interfaces and insights that are practical to use.",
-    },
-]
-for col, card in zip(value_cols, value_cards):
-    with col:
-        st.markdown(
-            f"""
-            <div class="mini-card">
-                <div class="mini-label">{card['label']}</div>
-                <p class="mini-copy">{card['copy']}</p>
-            </div>
-            """,
-            unsafe_allow_html=True,
-        )
+# ---------------- QUICK HIGHLIGHTS ----------------
 
+c1, c2, c3, c4 = st.columns(4)
 
-
-
-featured_projects = [
-    {
-        "category": "Data Science | Forecasting",
-        "title": "Retail Demand Forecasting",
-        "problem": "Store managers need reliable demand estimates to plan inventory, staffing, and promotions.",
-        "solution": "Built a Rossmann forecasting system using XGBoost, calendar feature engineering, FastAPI inference, and a manager-facing Streamlit dashboard.",
-        "result": "Validation R2 of 0.85 and a product-style planning interface with scenario simulation and forecast interpretation.",
-        "skills": ["Python", "XGBoost", "FastAPI", "Streamlit"],
-        "link": "pages/1_Retail_Demand_Forecasting.py",
-        "button": "Open Forecasting Product",
-    },
-    {
-        "category": "Data Science | Risk Analytics",
-        "title": "Credit Card Fraud Detection",
-        "problem": "Fraud teams need to detect rare risky transactions without overwhelming investigations with false positives.",
-        "solution": "Designed an anomaly detection workflow for imbalanced data using SMOTE, feature preparation, and a deployed scoring interface.",
-        "result": "System designed to support precision-driven risk review.",
-        "skills": ["Scikit-Learn", "SMOTE", "XGBoost", "Risk Analytics"],
-        "link": "pages/2_Credit_Card_Security_Analysis.py",
-        "button": "Open Fraud Case Study",
-    },
-    {
-        "category": "NLP | Interactive Scoring",
-        "title": "Resume Match System",
-        "problem": "Recruiters and candidates need a faster way to evaluate role fit beyond manual keyword review.",
-        "solution": "I built an NLP workflow that parses resumes and job descriptions, scores semantic and skill alignment, and shows matched versus missing capabilities.",
-        "result": "A reusable interactive scoring system with semantic, skill, and experience signals surfaced through a portfolio product.",
-        "skills": ["NLP", "Semantic Similarity", "Skill Extraction", "Streamlit"],
-        "link": "pages/6_Resume_Match_System.py",
-        "button": "Open NLP Product",
-    },
-    {
-        "category": "Data Analytics | BI",
-        "title": "Insurance Fraud Intelligence Dashboard",
-        "problem": "Analysts need to reduce manual review time while prioritizing risky claims faster.",
-        "solution": "Created a Power BI dashboard that highlights suspicious patterns, segments, and investigator priorities using structured fraud analysis.",
-        "result": "Reduced investigation workflow time by 60 percent through clearer monitoring and prioritization.",
-        "skills": ["Power BI", "SQL", "DAX", "Data Modeling"],
-        "link": "pages/3_Insurance_Fraud_Claim_Analysis.py",
-        "button": "Open Dashboard Case Study",
-    },
-    {
-        "category": "Business Analysis | Process Improvement",
-        "title": "VybeRiders Process Automation",
-        "problem": "Manual checkout was slow, error-prone, and dependent on staff calculations.",
-        "solution": "I redesigned the workflow into a digital admin system with automated billing, ride tracking, and payment handoff.",
-        "result": "<strong>95% faster checkout:</strong> reduced from 10 minutes to 15 seconds.",
-        "skills": ["Requirement Gathering", "Process Mapping", "BPMN", "Automation Design"],
-        "link": "pages/7_VybeRiders_Admin_System.py",
-        "button": "Open BA Case Study",
-    },
-]
-
-
-
-st.markdown(
-    """
-    <div class="section-head">
-        <div class="section-label">Capabilities</div>
-        <div class="section-title">Core capabilities across analytics, business, and ML</div>
-    </div>
-    """,
-    unsafe_allow_html=True,
-)
-
-cap_col1, cap_col2 = st.columns(2, gap="large")
-with cap_col1:
-    st.markdown(
-        """
-        <div class="surface-card capability-list">
-            <div class="capability-item">
-                <h4>Data Analytics</h4>
-                <p>I build dashboards and analytical outputs that help teams monitor performance, identify trends, and support better decisions.</p>
-            </div>
-            <div class="capability-item">
-                <h4>Data Science and Machine Learning</h4>
-                <p>I design predictive systems for forecasting and risk analysis, then expose them through interfaces people can actually use.</p>
-            </div>
-            <div class="capability-item">
-                <h4>NLP and Intelligent Scoring</h4>
-                <p>I create intelligent scoring workflows that combine parsing, semantic similarity, and explainable outputs for real-world tasks.</p>
-            </div>
-        </div>
-        """,
-        unsafe_allow_html=True,
-    )
-with cap_col2:
-    st.markdown(
-        """
-        <div class="surface-card capability-list">
-            <div class="capability-item">
-                <h4>Business Analysis and Process Design</h4>
-                <p>I analyze workflows, gather requirements, and redesign business processes to reduce friction and improve operational efficiency.</p>
-            </div>
-            <div class="capability-item">
-                <h4>System Thinking</h4>
-                <p>I build systems, not just models, by connecting data, interfaces, APIs, and business context into one usable solution.</p>
-            </div>
-            <div class="capability-item">
-                <h4>Decision-Focused Delivery</h4>
-                <p>I turn analysis into clear recommendations, measurable outcomes, and interfaces that support real business decisions.</p>
-            </div>
-        </div>
-        """,
-        unsafe_allow_html=True,
-    )
-
-
-st.markdown(
-    """
-    <div class="section-head">
-        <div class="section-label">How I Work</div>
-        <div class="section-title">A hybrid approach across business and technical execution</div>
-        <p class="section-copy">
-            Why this matters: it shows how I move from business question to usable output instead of stopping at analysis alone.
-        </p>
-        <p class="section-copy" style="margin-top:0.55rem;">
-            I approach projects as business decision systems: understand the operating need, analyze the data, build the right technical solution,
-            and deliver outputs in a form that stakeholders can trust and use.
-        </p>
-    </div>
-    """,
-    unsafe_allow_html=True,
-)
-
-work_cols = st.columns(3, gap="medium")
-work_items = [
-    {
-        "title": "1. Understand the business need",
-        "copy": "I start from the problem, the process, and the stakeholder need before choosing the right analytics or modeling approach.",
-    },
-    {
-        "title": "2. Build the right data solution",
-        "copy": "Depending on the problem, that may mean dashboarding, exploratory analysis, predictive modeling, or process redesign.",
-    },
-    {
-        "title": "3. Present outputs for action",
-        "copy": "I package insights into dashboards, interfaces, and recommendations so the work supports action, not just analysis.",
-    },
-]
-for col, item in zip(work_cols, work_items):
-    with col:
-        st.markdown(
-            f"""
-            <div class="mini-card">
-                <div class="mini-label">{item['title']}</div>
-                <p class="mini-copy">{item['copy']}</p>
-            </div>
-            """,
-            unsafe_allow_html=True,
-        )
-
+c1.metric("Current Role", "Strategy Analyst")
+c2.metric("Core BI Tools", "Power BI | Tableau")
+c3.metric("Analytics", "Python | SQL")
+c4.metric("Education", "MBA | B.Sc CS")
 
 st.markdown("---")
-st.markdown(
-    """
-    <div class="footer-wrap">
-        <h4 style="margin-bottom:0.3rem;">Actively seeking Data Analyst, Business Analyst, and Data Science opportunities</h4>
-        <p style="margin-bottom:0.45rem; opacity:0.82;">
-            If you are hiring for roles that value analysis, business understanding, and technical execution, let’s connect.
-        </p>
-        <div class="footer-links">
-            <a href="mailto:ganesh697todkari@gmail.com" class="footer-link">Email</a>
-            <a href="https://linkedin.com/in/GaneshTodkari" class="footer-link">LinkedIn</a>
-            <a href="https://github.com/GaneshTodkari" class="footer-link">GitHub</a>
-        </div>
-        <p style="font-size:0.76rem; opacity:0.7;">Copyright 2026 Ganesh Todkari</p>
-    </div>
-    """,
-    unsafe_allow_html=True,
+
+
+# ---------------- ABOUT ----------------
+
+st.markdown('<div class="section-title">About Me</div>',
+            unsafe_allow_html=True)
+
+st.write("""
+I am an MBA (Information Technology) graduate with a background in
+Computer Science and an interest in business analytics, decision
+support systems and technology-driven business improvement.
+
+Currently, I work as a Strategy Analyst at Krsnaa Diagnostics Limited,
+where I support management reporting, financial and operational
+performance monitoring, KPI development, departmental tracking and
+business process coordination.
+
+My role also involves working with business teams and external
+technology partners to translate departmental requirements into
+structured data requirements for enterprise reporting initiatives.
+
+My earlier projects helped me develop practical exposure to machine
+learning, Python, SQL, Power BI, business process analysis,
+automation and data-driven problem solving.
+
+I enjoy understanding business problems first and then identifying
+how data, technology and analytical tools can help solve them.
+""")
+
+
+# ---------------- EXPERIENCE ----------------
+
+st.markdown('<div class="section-title">Professional Experience</div>',
+            unsafe_allow_html=True)
+
+st.markdown("""
+<div class="info-card">
+<h4>Strategy Analyst | Krsnaa Diagnostics Limited</h4>
+<p class="subtext">Pune, India | June 2026 – Present</p>
+
+<ul>
+<li>Prepare management MIS reports, dashboards, presentations and
+departmental tracking sheets to support business performance monitoring.</li>
+
+<li>Work on financial and operational reporting, including revenue,
+cost, EBITDA, PAT and project-level performance analysis.</li>
+
+<li>Develop and maintain Tableau and Power BI dashboards to present
+business information and performance indicators.</li>
+
+<li>Coordinate with departments to understand reporting requirements,
+define KPIs and improve data consistency.</li>
+
+<li>Support enterprise Data Lake initiatives by translating business
+requirements into KPI definitions and structured data requirements.</li>
+
+<li>Act as a coordination bridge between internal business teams,
+management and the external Data Lake technology vendor.</li>
+
+<li>Contribute to process documentation, SOPs, reporting workflows
+and departmental tracking mechanisms.</li>
+</ul>
+
+</div>
+""", unsafe_allow_html=True)
+
+
+# ---------------- SKILLS ----------------
+
+st.markdown('<div class="section-title">Skills & Technologies</div>',
+            unsafe_allow_html=True)
+
+skill_groups = {
+    "Business Analysis & Strategy": [
+        "Requirement Gathering", "Stakeholder Management",
+        "Business Process Analysis", "Gap Analysis",
+        "Process Mapping", "SOP Documentation",
+        "KPI Development", "Data Governance",
+        "UAT", "SDLC", "Agile"
+    ],
+
+    "Business Intelligence & Reporting": [
+        "Power BI", "DAX", "Power Query", "Tableau",
+        "Advanced Excel", "Pivot Tables", "XLOOKUP",
+        "Management MIS", "Dashboard Development",
+        "Data Visualization"
+    ],
+
+    "Programming & Data Analytics": [
+        "Python", "SQL", "Pandas", "NumPy",
+        "MySQL", "DuckDB", "Data Cleaning",
+        "EDA", "Statistical Analysis", "ETL"
+    ],
+
+    "Machine Learning & AI": [
+        "Scikit-learn", "Random Forest", "XGBoost",
+        "Classification", "Regression", "Model Evaluation",
+        "NLP Fundamentals", "Generative AI Fundamentals"
+    ],
+
+    "Business & Technical Concepts": [
+        "Data Modeling", "Star Schema",
+        "Financial Analysis", "Process Digitization",
+        "Data Validation", "Reporting Automation",
+        "Business Intelligence"
+    ]
+}
+
+for category, skills in skill_groups.items():
+
+    st.markdown(f"**{category}**")
+
+    tags = "".join(
+        f'<span class="tag">{skill}</span>'
+        for skill in skills
+    )
+
+    st.markdown(tags, unsafe_allow_html=True)
+    st.write("")
+
+
+# ---------------- PROJECTS ----------------
+
+st.markdown('<div class="section-title">Selected Projects</div>',
+            unsafe_allow_html=True)
+
+st.caption(
+    "A combination of professional analytics work and independent "
+    "projects developed across business intelligence, data science "
+    "and process digitization."
 )
+
+tab1, tab2, tab3 = st.tabs([
+    "Business Intelligence",
+    "Data Science & ML",
+    "Business Analysis & Automation"
+])
+
+with tab1:
+
+    col1, col2 = st.columns(2)
+
+    with col1:
+        st.markdown("""
+        <div class="info-card">
+        <h4>📊 Financial Performance & P&L Dashboard</h4>
+        <p>Tableau-based financial performance analysis covering
+        budget versus actual revenue, cost, EBITDA, PAT and
+        project-level profitability.</p>
+        <p class="subtext">Tableau | Financial Analysis | KPI Reporting</p>
+        </div>
+        """, unsafe_allow_html=True)
+
+    with col2:
+        st.markdown("""
+        <div class="info-card">
+        <h4>🏬 Contoso Global Sales Analytics</h4>
+        <p>Designed an executive sales dashboard with a star schema,
+        DAX measures, profitability analysis, geographical drill-down
+        and interactive filters.</p>
+        <p class="subtext">Power BI | DAX | Data Modeling</p>
+        </div>
+        """, unsafe_allow_html=True)
+
+        st.page_link(
+            "pages/4_🏬_Contoso_Retail.py",
+            label="Explore Contoso Project",
+            icon="📈"
+        )
+
+    st.markdown("---")
+
+    col1, col2 = st.columns(2)
+
+    with col1:
+        st.markdown("""
+        <div class="info-card">
+        <h4>📦 Retail Sales & Inventory Analytics</h4>
+        <p>Business intelligence project focused on sales performance,
+        product analysis, inventory monitoring and business KPIs.</p>
+        <p class="subtext">Power BI | Business Intelligence | Analytics</p>
+        </div>
+        """, unsafe_allow_html=True)
+
+    with col2:
+        st.markdown("""
+        <div class="info-card">
+        <h4>📊 Insurance Fraud Claims Analysis</h4>
+        <p>Analytical dashboard project focused on claims patterns,
+        fraud indicators and performance monitoring.</p>
+        <p class="subtext">Power BI | Data Analysis | Visualization</p>
+        </div>
+        """, unsafe_allow_html=True)
+
+
+with tab2:
+
+    col1, col2 = st.columns(2)
+
+    with col1:
+        st.markdown("""
+        <div class="info-card">
+        <h4>📈 Retail Demand Forecasting</h4>
+        <p>Machine learning project exploring historical sales patterns
+        and demand forecasting to support inventory planning.</p>
+        <p class="subtext">Python | Pandas | Scikit-learn | Forecasting</p>
+        </div>
+        """, unsafe_allow_html=True)
+
+        st.page_link(
+            "pages/1_📈_Retail_Demand_Forecasting.py",
+            label="Explore Forecasting Project",
+            icon="📈"
+        )
+
+    with col2:
+        st.markdown("""
+        <div class="info-card">
+        <h4>🛡️ Credit Card Security Analysis</h4>
+        <p>Machine learning and business intelligence project focused
+        on transaction risk analysis, fraud detection and model
+        evaluation. Dataset and model are being rebuilt.</p>
+        <p class="subtext">Python | SQL | Machine Learning | Power BI</p>
+        </div>
+        """, unsafe_allow_html=True)
+
+        st.page_link(
+            "pages/2_🛡️_Credit_Card_Security_Analysis.py",
+            label="Explore Security Project",
+            icon="🛡️"
+        )
+
+    col1, col2 = st.columns(2)
+
+    with col1:
+        st.markdown("""
+        <div class="info-card">
+        <h4>🏠 Real Estate Pricing Engine</h4>
+        <p>Predictive analytics project exploring property attributes
+        and their relationship with residential property prices.</p>
+        <p class="subtext">Python | Regression | Data Analysis</p>
+        </div>
+        """, unsafe_allow_html=True)
+
+        st.page_link(
+            "pages/5_🏠_House_Price.py",
+            label="Explore Pricing Project",
+            icon="🏠"
+        )
+
+
+with tab3:
+
+    col1, col2 = st.columns(2)
+
+    with col1:
+        st.markdown("""
+        <div class="info-card">
+        <h4>🚲 VybeRiders – Business Digitization</h4>
+        <p>Analyzed a bike rental business's manual processes and
+        implemented a Firebase-based solution for centralized
+        customer records, automated billing and owner visibility.</p>
+        <p class="subtext">Business Analysis | Firebase | Process Automation</p>
+        <p><b>Reported outcome:</b> Billing time reduced from
+        10 minutes to approximately 15 seconds per transaction.</p>
+        </div>
+        """, unsafe_allow_html=True)
+
+    with col2:
+        st.markdown("""
+        <div class="info-card">
+        <h4>⚙️ Business Process & Workflow Analysis</h4>
+        <p>Requirements analysis and workflow design covering task
+        assignment, approvals, recurring activities, reminders,
+        deadline tracking and departmental monitoring.</p>
+        <p class="subtext">Requirement Gathering | Workflow Design |
+        Process Documentation</p>
+        </div>
+        """, unsafe_allow_html=True)
+
+
+# ---------------- EDUCATION ----------------
+
+st.markdown('<div class="section-title">Education</div>',
+            unsafe_allow_html=True)
+
+col1, col2 = st.columns(2)
+
+with col1:
+    st.markdown("""
+    <div class="info-card">
+    <h4>🎓 MBA – Information Technology</h4>
+    <p>Symbiosis Institute of Computer Studies and Research (SICSR)</p>
+    <p class="subtext">2024 – 2026</p>
+    </div>
+    """, unsafe_allow_html=True)
+
+with col2:
+    st.markdown("""
+    <div class="info-card">
+    <h4>🎓 B.Sc – Computer Science</h4>
+    <p>D.H.B. Soni College, Solapur</p>
+    <p class="subtext">2020 – 2023 | CGPA: 9.30</p>
+    </div>
+    """, unsafe_allow_html=True)
+
+
+# ---------------- CERTIFICATIONS ----------------
+
+st.markdown('<div class="section-title">Certifications</div>',
+            unsafe_allow_html=True)
+
+certifications = [
+    "Advanced SQL – HackerRank",
+    "Python Programmer – Infosys Springboard",
+    "Power BI for Business Professionals – Infosys Springboard",
+    "Power BI Foundation – TechA",
+    "UiPath Automation Business Analyst Associate Training"
+]
+
+for cert in certifications:
+    st.markdown(f"- {cert}")
+
+
+# ---------------- CONTACT ----------------
+
+st.markdown("---")
+st.markdown('<div class="section-title">Let's Connect</div>',
+            unsafe_allow_html=True)
+
+st.write(
+    "Interested in business analytics, decision analytics, "
+    "business intelligence and process improvement opportunities."
+)
+
+c1, c2, c3 = st.columns(3)
+
+with c1:
+    st.markdown(f"[📧 Email Me](mailto:{EMAIL})")
+
+with c2:
+    st.markdown(f"[LinkedIn Profile]({LINKEDIN})")
+
+with c3:
+    st.markdown(f"[GitHub Projects]({GITHUB})")
+
+st.markdown("---")
+
+st.caption("© 2026 Ganesh Todkari | Strategy & Analytics Portfolio")
