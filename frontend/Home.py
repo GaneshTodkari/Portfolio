@@ -313,7 +313,8 @@ st.markdown(
         line-height: 1.55;
     }
 
-    .stButton button {
+    .stButton button,
+    .stDownloadButton button {
         width: 100%;
         border-radius: 10px;
         font-weight: 700;
@@ -522,16 +523,13 @@ st.markdown(
     unsafe_allow_html=True,
 )
 
-left_col, right_col = st.columns([1.2, 2.6], gap="medium")
+projects_col, resume_col = st.columns(2, gap="medium")
 
-with left_col:
-    st.markdown("<div style='margin-top:10px'></div>", unsafe_allow_html=True)
-
+with projects_col:
     if st.button("🚀 View Projects", key="hero_projects", type="primary", use_container_width=True):
         st.switch_page("pages/1_Retail_Demand_Forecasting.py")
 
-    st.markdown("<div style='height:12px'></div>", unsafe_allow_html=True)
-
+with resume_col:
     if resume_path.exists():
         with open(resume_path, "rb") as pdf_file:
             st.download_button(
@@ -542,30 +540,30 @@ with left_col:
                 use_container_width=True,
             )
 
+st.markdown("<div style='height:14px'></div>", unsafe_allow_html=True)
 
-with right_col:
-    st.markdown(
-        """
-        <div class="proof-grid">
-            <div class="proof-card">
-                <div class="proof-label">Current Role</div>
-                <div class="proof-value">Strategy Analyst, KDL</div>
-                <p class="proof-copy">Executive MIS, KPI reporting, and business requirements in the Strategic Office of a listed diagnostics company.</p>
-            </div>
-            <div class="proof-card">
-                <div class="proof-label">Measured Outcome</div>
-                <div class="proof-value">10 min → 15 sec</div>
-                <p class="proof-copy">Billing time per transaction after digitizing VybeRiders' manual rental process.</p>
-            </div>
-            <div class="proof-card">
-                <div class="proof-label">Interactive Systems</div>
-                <div class="proof-value">Try the Models</div>
-                <p class="proof-copy">Forecasting, fraud scoring, and resume matching products you can run in this portfolio.</p>
-            </div>
+st.markdown(
+    """
+    <div class="proof-grid">
+        <div class="proof-card">
+            <div class="proof-label">Current Role</div>
+            <div class="proof-value">Strategy Analyst, KDL</div>
+            <p class="proof-copy">Executive MIS, KPI reporting, and business requirements in the Strategic Office of a listed diagnostics company.</p>
         </div>
-        """,
-        unsafe_allow_html=True,
-    )
+        <div class="proof-card">
+            <div class="proof-label">Measured Outcome</div>
+            <div class="proof-value">10 min → 15 sec</div>
+            <p class="proof-copy">Billing time per transaction after digitizing VybeRiders' manual rental process.</p>
+        </div>
+        <div class="proof-card">
+            <div class="proof-label">Interactive Systems</div>
+            <div class="proof-value">Try the Models</div>
+            <p class="proof-copy">Forecasting, fraud scoring, and resume matching products you can run in this portfolio.</p>
+        </div>
+    </div>
+    """,
+    unsafe_allow_html=True,
+)
 
 st.markdown(
     """
